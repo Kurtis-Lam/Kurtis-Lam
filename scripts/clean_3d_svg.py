@@ -7,6 +7,33 @@ SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 TRANSLATE = re.compile(r"translate\(\s*(-?[\d.]+)[ ,]+\s*(-?[\d.]+)\s*\)")
 PAD = 24
+BG = "#07090e"
+BLUE = (59, 130, 246)
+PURPLE = (139, 92, 246)
+LEVEL_BRIGHTNESS = [0.32, 0.50, 0.68, 0.84, 1.00]
+FACE_SHADE = {"top": 1.00, "left": 0.84, "right": 0.70}
+KEYFRAME = re.compile(r"@keyframes rb-l(\d)-(top|left|right)\{.*?\}\}", re.S)
+
+
+def shade(rgb, k):
+    return "rgb(%d, %d, %d)" % tuple(round(c * k) for c in rgb)
+
+
+def recolor_rainbow(css):
+    if "@keyframes rb-" not in css:
+        return css
+
+    def repl(m):
+        level, face = int(m.group(1)), m.group(2)
+        k = LEVEL_BRIGHTNESS[level] * FACE_SHADE[face]
+        name = "rb-l%d-%s" % (level, face)
+        return (
+            "@keyframes %s{0%%{fill:%s}50%%{fill:%s}100%%{fill:%s}}"
+            % (name, shade(BLUE, k), shade(PURPLE, k), shade(BLUE, k))
+        )
+
+    css = KEYFRAME.sub(repl, css)
+    return re.sub(r"\.fill-bg \{ fill: [^;]+; \}", ".fill-bg { fill: %s; }" % BG, css)
 CUBE_W = 18
 CUBE_H = 40
 
@@ -67,6 +94,9 @@ def clean(path):
             el.set("y", str(round(y0)))
             el.set("width", str(w))
             el.set("height", str(h))
+    for el in root:
+        if tag(el) == "style" and el.text:
+            el.text = recolor_rainbow(el.text)
     tree.write(path, encoding="utf-8", xml_declaration=False)
     print(f"cleaned: {path}")
 

@@ -20,7 +20,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
 
-      - name: Keep only the 3D graph
+      - name: Clean graph and embed GitHub stats cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
         run: python3 scripts/clean_3d_svg.py "profile-3d-contrib/*.svg"
 
       - name: Commit and push generated graph

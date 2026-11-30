@@ -3,6 +3,8 @@ import sys
 import glob
 import xml.etree.ElementTree as ET
 
+from github_cards import build_cards, load_data
+
 SVG_NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NS)
 TRANSLATE = re.compile(r"translate\(\s*(-?[\d.]+)[ ,]+\s*(-?[\d.]+)\s*\)")
@@ -59,7 +61,7 @@ def find_cube_container(root):
     return best
 
 
-def clean(path):
+def clean(path, data=None):
     tree = ET.parse(path)
     root = tree.getroot()
     cubes = find_cube_container(root)
@@ -97,6 +99,9 @@ def clean(path):
     for el in root:
         if tag(el) == "style" and el.text:
             el.text = recolor_rainbow(el.text)
+    if data:
+        css = "".join(el.text or "" for el in root if tag(el) == "style")
+        root.extend(build_cards(data, css, round(x0), round(y0), w, h))
     tree.write(path, encoding="utf-8", xml_declaration=False)
     print(f"cleaned: {path}")
 
@@ -106,5 +111,6 @@ if __name__ == "__main__":
     files = []
     for t in targets:
         files.extend(glob.glob(t))
+    data = load_data()
     for f in sorted(files):
-        clean(f)
+        clean(f, data)

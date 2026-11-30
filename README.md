@@ -31,7 +31,7 @@ Most of my projects start with a problem I want to solve or something I want to 
 
 ## Technologies
 
-These are tools I've worked with across my projects — not a claim of equal experience in every one.
+These are some of the many tools I've worked with across my projects:
 
 <p align="left">
   <img src="https://skillicons.dev/icons?i=python,js,html,css,kotlin,firebase,mongodb,git&perline=8" alt="Python, JavaScript, HTML, CSS, Kotlin, Firebase, MongoDB, and Git" />
@@ -51,12 +51,7 @@ I want to understand not only how to integrate a model into an application, but 
   <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="Isometric 3D GitHub contribution graph" width="100%" />
 </p>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Kurtis-Lam&show_icons=true&hide_border=true&theme=transparent" height="165" alt="Kurtis's GitHub statistics" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Kurtis-Lam&layout=compact&hide_border=true&theme=transparent" height="165" alt="Most-used languages across public repositories" />
-</p>
-
-<sub>The 3D contribution graph is generated and refreshed by GitHub Actions using <a href="https://github.com/yoshi389111/github-profile-3d-contrib">github-profile-3d-contrib</a>.</sub>
+<sub>The 3D contribution graph, along with the GitHub stats and most-used languages cards, is generated and refreshed daily by GitHub Actions using <a href="https://github.com/yoshi389111/github-profile-3d-contrib">github-profile-3d-contrib</a>.</sub>
 
 ---
 

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <div align="center">
   <h1>Hi, I'm Kurtis 👋</h1>
   <p>
@@ -63,3 +64,21 @@ I want to understand not only how to integrate a model into an application, but 
 <p align="center">
   <em>Always learning, building, and figuring out how things work.</em>
 </p>
+=======
+## Hi there 👋
+
+<!--
+**Kurtis-Lam/Kurtis-Lam** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+
+Here are some ideas to get you started:
+
+- 🔭 I’m currently working on ...
+- 🌱 I’m currently learning ...
+- 👯 I’m looking to collaborate on ...
+- 🤔 I’m looking for help with ...
+- 💬 Ask me about ...
+- 📫 How to reach me: ...
+- 😄 Pronouns: ...
+- ⚡ Fun fact: ...
+-->
+>>>>>>> 431719c2e101631de8fb9bb056e09b909c53927d

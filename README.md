@@ -48,7 +48,7 @@ I want to understand not only how to integrate a model into an application, but 
 ## GitHub activity
 
 <p align="center">
-  <img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="Isometric 3D GitHub contribution graph" width="100%" />
+  <img src="./profile-3d-contrib/profile-night-view.svg" alt="Isometric 3D GitHub contribution graph" width="100%" />
 </p>
 
 <sub>The 3D contribution graph, along with the GitHub stats and most-used languages cards, is generated and refreshed daily by GitHub Actions using <a href="https://github.com/yoshi389111/github-profile-3d-contrib">github-profile-3d-contrib</a>.</sub>
